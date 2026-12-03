@@ -3,6 +3,12 @@ services:
         container_name: doghelp_php
         ports:
             - "8081:80"
+        # GHA layer cache (needs the buildx builder + runtime token set up by the workflow)
+        build:
+            cache_from:
+                - type=gha,scope=php-dev
+            cache_to:
+                - ${CI_CACHE_TO_PHP:-type=gha,scope=php-dev,mode=max,ignore-error=true}
 
     db:
         container_name: doghelp_db
