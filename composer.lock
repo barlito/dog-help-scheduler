@@ -4,26 +4,26 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2defeaea5a9aece405c6a07db5abc1df",
+    "content-hash": "34eea65e53ad66e6f54590c8591abfe6",
     "packages": [
         {
             "name": "barlito/utils",
-            "version": "v1.9.0",
+            "version": "v2.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/barlito/utils.git",
-                "reference": "c78a96eaeef8f09d87c30760de3a8a7603302296"
+                "reference": "1747706a7fe6bfc49f3ef55d56fd4917c037e1fd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/barlito/utils/zipball/c78a96eaeef8f09d87c30760de3a8a7603302296",
-                "reference": "c78a96eaeef8f09d87c30760de3a8a7603302296",
+                "url": "https://api.github.com/repos/barlito/utils/zipball/1747706a7fe6bfc49f3ef55d56fd4917c037e1fd",
+                "reference": "1747706a7fe6bfc49f3ef55d56fd4917c037e1fd",
                 "shasum": ""
             },
             "require": {
                 "doctrine/orm": "^3",
                 "gedmo/doctrine-extensions": "^3.8",
-                "php": ">=8.2",
+                "php": ">=8.4",
                 "symfony/doctrine-bridge": "^7.0 || ^8.0",
                 "symfony/framework-bundle": "^7.0 || ^8.0",
                 "symfony/property-access": "^7.0 || ^8.0",
@@ -32,17 +32,26 @@
                 "symfony/validator": "^7.0 || ^8.0"
             },
             "require-dev": {
+                "bamarni/composer-bin-plugin": "^1.9",
                 "behat/behat": "^3.13",
+                "friendsofphp/php-cs-fixer": "^3.92",
                 "phpstan/extension-installer": "^1.4",
                 "phpstan/phpstan": "^2.2",
                 "phpstan/phpstan-doctrine": "^2.0",
                 "phpstan/phpstan-phpunit": "^2.0",
                 "phpstan/phpstan-symfony": "^2.0",
-                "phpunit/phpunit": "^10|^11",
+                "phpunit/phpunit": "^11 || ^12",
                 "rector/rector": "^2.4",
-                "roave/security-advisories": "dev-latest"
+                "roave/security-advisories": "dev-latest",
+                "squizlabs/php_codesniffer": "^4.0"
             },
-            "type": "package",
+            "type": "library",
+            "extra": {
+                "bamarni-bin": {
+                    "bin-links": true,
+                    "forward-command": true
+                }
+            },
             "autoload": {
                 "psr-4": {
                     "Barlito\\Utils\\": "src/"
@@ -60,6 +69,28 @@
                 ],
                 "rector:fix": [
                     "rector process"
+                ],
+                "cs": [
+                    "php-cs-fixer fix --config=config/.php-cs-fixer.dist.php --dry-run --diff"
+                ],
+                "cs:fix": [
+                    "php-cs-fixer fix --config=config/.php-cs-fixer.dist.php"
+                ],
+                "phpcs": [
+                    "phpcs --standard=config/phpcs.xml.dist src"
+                ],
+                "phpcs:fix": [
+                    "phpcbf --standard=config/phpcs.xml.dist src"
+                ],
+                "phpmd": [
+                    "php -d error_reporting='E_ALL & ~E_DEPRECATED' vendor/bin/phpmd src text config/phpmd.xml"
+                ],
+                "qa": [
+                    "@phpstan",
+                    "@cs",
+                    "@rector",
+                    "@phpcs",
+                    "@phpmd"
                 ]
             },
             "license": [
@@ -74,10 +105,10 @@
             ],
             "description": "My personal library of utilities",
             "support": {
-                "source": "https://github.com/barlito/utils/tree/v1.9.0",
+                "source": "https://github.com/barlito/utils/tree/v2.0.1",
                 "issues": "https://github.com/barlito/utils/issues"
             },
-            "time": "2026-06-05T12:54:21+00:00"
+            "time": "2026-07-07T12:07:11+00:00"
         },
         {
             "name": "doctrine/collections",
