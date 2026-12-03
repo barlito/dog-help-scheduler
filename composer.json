@@ -9,7 +9,7 @@
         "ext-iconv": "*",
         "barlito/utils": "^2.0",
         "doctrine/doctrine-bundle": "^3.2",
-        "doctrine/doctrine-migrations-bundle": "^3.7",
+        "doctrine/doctrine-migrations-bundle": "^4.0",
         "doctrine/orm": "^3.6",
         "dragonmantank/cron-expression": "^3.6.1",
         "easycorp/easyadmin-bundle": "^5.0",
