@@ -12,7 +12,7 @@ smoke_path=/login
 # CI: only the default branch exports the gha layer cache. Every other ref would
 # store its own full copy (~400 MB each) and push the 10 GB repository quota;
 # they still import master's cache (see docker-compose-ci.yml).
-ifeq (1,0)
+ifneq ($(GITHUB_REF),refs/heads/master)
 export CI_CACHE_TO_PHP := type=inline
 endif
 
