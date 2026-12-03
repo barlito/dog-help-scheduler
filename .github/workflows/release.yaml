@@ -9,7 +9,15 @@ permissions:
   packages: write
 
 jobs:
+  require-ci:
+    permissions:
+      actions: read
+    uses: barlito/ci/.github/workflows/require-ci.yaml@v1
+    with:
+      workflows: ci.yaml
+
   release:
+    needs: require-ci
     uses: barlito/ci/.github/workflows/docker-release.yaml@v1
     with:
       dockerfile: .docker/Dockerfile
