@@ -17,6 +17,14 @@ framework:
             ntfy.client:
                 base_uri: '%env(NTFY_SERVER)%'
 
+    # Scanner noise: unknown routes and methods are not application errors. Any other
+    # exception is still logged (error for 4xx, critical for 5xx).
+    exceptions:
+        Symfony\Component\HttpKernel\Exception\NotFoundHttpException:
+            log_level: debug
+        Symfony\Component\HttpKernel\Exception\MethodNotAllowedHttpException:
+            log_level: debug
+
     #esi: true
     #fragments: true
 

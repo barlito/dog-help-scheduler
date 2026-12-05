@@ -46,8 +46,7 @@ when@prod:
                 type: console
                 process_psr_3_messages: false
                 channels: ["!event", "!doctrine"]
+            # Swallow deprecations in prod: with no handler Monolog would fall back to stderr.
             deprecation:
-                type: stream
+                type: "null"
                 channels: [deprecation]
-                path: php://stderr
-                formatter: monolog.formatter.json
